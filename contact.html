@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qirella Hazelmere · Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+    <style>
+        /* ----------------------------------------------
+           RESET & BASE (same as journal)
+        ---------------------------------------------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #F7F3EB;
+            color: #1A1D1A;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            line-height: 1.7;
+            padding: 0 2rem;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+        a { color: #A85D44; text-decoration: none; transition: color 0.2s; }
+        a:hover { color: #D8B460; }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+        h2 { font-size: 2.8rem; }
+        h3 { font-size: 1.8rem; }
+        .serif-accent { font-family: 'Instrument Serif', serif; font-size: 1.2rem; font-style: italic; color: #8C9A6D; }
+
+        /* ----------------------------------------------
+           FLORA COMPASS (fixed nav)
+        ---------------------------------------------- */
+        .flora-compass {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 1rem 0.5rem 1rem 1.5rem;
+            background: rgba(247, 243, 235, 0.9);
+            backdrop-filter: blur(4px);
+            border-top-right-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.03);
+            z-index: 100;
+            border: 1px solid rgba(47, 59, 48, 0.1);
+            border-left: 0;
+        }
+        .flora-compass a {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: #2F3B30;
+            font-weight: 500;
+            opacity: 0.6;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+        }
+        .flora-compass a:hover { opacity: 1; color: #A85D44; }
+        .flora-compass .compass-marker {
+            width: 8px;
+            height: 8px;
+            background: #D8B460;
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(216, 180, 96, 0.3);
+        }
+
+        /* mobile nav placeholder */
+        .mobile-nav { display: none; }
+
+        /* ----------------------------------------------
+           CONTACT HERO (PREFACE STYLE)
+        ---------------------------------------------- */
+        .contact-hero {
+            margin: 4rem 0 4rem 3.5rem;
+            padding-bottom: 4rem;
+            border-bottom: 2px solid #2F3B30;
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+        }
+        .contact-hero h1 {
+            font-size: 4.2rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+        .contact-hero h1 .highlight {
+            color: #A85D44;
+            font-style: italic;
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+        }
+        .contact-hero .lead {
+            font-size: 1.2rem;
+            color: #2F3B30;
+            border-left: 4px solid #D8B460;
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+        .contact-hero .meta-badge {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .contact-hero .meta-badge span {
+            background: #2F3B30;
+            color: #F7F3EB;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+        }
+        .contact-hero .side-note {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        /* ----------------------------------------------
+           CONTACT GRID: FORM + INFO
+        ---------------------------------------------- */
+        .contact-grid {
+            margin: 0 0 6rem 3.5rem;
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+        }
+        .contact-grid .form-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 16px 0 16px 0;
+            box-shadow: 10px 10px 0 #2F3B30;
+            border: 1px solid #2F3B30;
+        }
+        .contact-grid .form-card h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.25rem;
+        }
+        .contact-grid .form-card .sub {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.2rem;
+            color: #8C9A6D;
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+            color: #2F3B30;
+            margin-bottom: 0.3rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd8cd;
+            border-radius: 8px;
+            background: #FCFAF7;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: 2px solid #D8B460;
+            border-color: transparent;
+            background: #fff;
+        }
+        .form-group textarea { min-height: 140px; resize: vertical; }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        .btn-send {
+            background: #2F3B30;
+            color: #F7F3EB;
+            border: 0;
+            padding: 0.9rem 2.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-send:hover {
+            background: #D8B460;
+            color: #1A1D1A;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(216, 180, 96, 0.3);
+        }
+
+        .contact-info {
+            background: #F7F3EB;
+            padding: 2rem;
+            border-radius: 20px 0 20px 0;
+            border-left: 4px solid #D8B460;
+        }
+        .contact-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+        .contact-info .info-block {
+            margin: 2rem 0;
+        }
+        .contact-info .info-block p {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+        .contact-info .info-block .icon {
+            font-size: 1.4rem;
+            width: 2rem;
+            text-align: center;
+        }
+        .contact-info .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .contact-info .social-links a {
+            background: #2F3B30;
+            color: #F7F3EB;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+            transition: 0.2s;
+        }
+        .contact-info .social-links a:hover {
+            background: #D8B460;
+            color: #1A1D1A;
+        }
+        .contact-info .quote-block {
+            margin-top: 2rem;
+            border-top: 1px solid #ddd8cd;
+            padding-top: 2rem;
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.3rem;
+            color: #A85D44;
+        }
+
+        /* ----------------------------------------------
+           APPENDIX (footer)
+        ---------------------------------------------- */
+        .appendix {
+            margin: 0 0 2rem 3.5rem;
+            border-top: 2px solid #2F3B30;
+            padding-top: 3rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .appendix .colophon h3 { font-size: 1.8rem; }
+        .appendix .colophon p { font-size: 0.9rem; opacity: 0.7; max-width: 300px; }
+        .appendix .colophon .sign-guestbook {
+            background: #A85D44;
+            color: #F7F3EB;
+            border: 0;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+        }
+        .appendix .colophon .sign-guestbook:hover { background: #D8B460; color: #1A1D1A; }
+        .appendix .nav-footer a { display: block; padding: 0.2rem 0; font-size: 0.9rem; }
+        .appendix .nav-footer h4 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+
+        /* ----------------------------------------------
+           RESPONSIVE
+        ---------------------------------------------- */
+        @media (max-width: 1024px) {
+            body { padding: 0 1.5rem; }
+            .contact-hero, .contact-grid, .appendix { margin-left: 0; }
+            .contact-hero { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .appendix { grid-template-columns: 1fr 1fr; }
+            .flora-compass { display: none; }
+            .mobile-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: #F7F3EB;
+                border-top: 1px solid #2F3B30;
+                padding: 1rem;
+                justify-content: space-around;
+                z-index: 200;
+            }
+            .mobile-nav a { font-size: 0.8rem; text-transform: uppercase; font-weight: 600; }
+        }
+        @media (max-width: 700px) {
+            body { padding: 0 1rem; }
+            .contact-hero h1 { font-size: 2.8rem; }
+            .contact-grid .form-card { padding: 1.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .appendix { grid-template-columns: 1fr; }
+            .contact-hero .meta-badge { flex-wrap: wrap; gap: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==============================================
+    NAVIGATION: Flora Compass (Desktop)
+    ============================================== -->
+    <nav class="flora-compass" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" style="opacity:1; color:#A85D44;">Contact</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="categories.html">Categories</a>
+    </nav>
+
+    <!-- ==============================================
+    MOBILE NAV (bottom)
+    ============================================== -->
+    <div class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" style="color:#A85D44;">Contact</a>
+        <a href="categories.html">Topics</a>
+    </div>
+
+    <!-- ==============================================
+    CONTACT HERO
+    ============================================== -->
+    <header class="contact-hero">
+        <div>
+            <h1>Send a <span class="highlight">Letter</span> <br>to the Passage</h1>
+            <p class="lead">We welcome your questions, stories, and observations from the garden. Every message becomes part of the living archive.</p>
+            <div class="meta-badge">
+                <span>Correspondence</span>
+                <span>Reply within 48h</span>
+                <span>🌱</span>
+            </div>
+        </div>
+        <div>
+            <p class="serif-accent" style="font-size:1.3rem; margin-bottom:0.5rem;">“The best conversations begin with a single seed of inquiry.”</p>
+            <p style="font-size:0.95rem; opacity:0.8;">Whether you're a fellow gardener, a curious reader, or a wandering botanist – we'd love to hear from you. Use the form or find us along the hedgerow.</p>
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+                <span style="background: #D8B460; padding: 0.4rem 1.2rem; border-radius: 40px; font-weight: 600;">✉️ hello@qirella.com</span>
+                <span style="border: 1px solid #2F3B30; padding: 0.4rem 1.2rem; border-radius: 40px;">📞 +44 20 7946 0958</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==============================================
+    CONTACT GRID: FORM + SIDE INFO
+    ============================================== -->
+    <section class="contact-grid">
+        <!-- FORM -->
+        <div class="form-card">
+            <h2>Write to us</h2>
+            <div class="sub">All fields are marked with a seed 🌱</div>
+            <form action="#" method="post">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full name 🌱</label>
+                        <input type="text" id="name" placeholder="e.g. Hazel Thorne" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email address 🌱</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject">
+                        <option value="">— select a topic —</option>
+                        <option>General inquiry</option>
+                        <option>Story submission</option>
+                        <option>Botanical question</option>
+                        <option>Collaboration</option>
+                        <option>Guestbook entry</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your message 🌱</label>
+                    <textarea id="message" placeholder="Share your thoughts, observations, or a garden story…" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-send">Send letter →</button>
+            </form>
+        </div>
+
+        <!-- SIDE INFO -->
+        <div class="contact-info">
+            <h3>📍 The <br>Hazelmere <br>Studio</h3>
+            <div class="info-block">
+                <p><span class="icon">🏡</span> 12 Botanic Lane, <br> &nbsp;&nbsp;&nbsp;Hazelmere, OX7 5JG</p>
+                <p><span class="icon">📬</span> P.O. Box 42, <br> &nbsp;&nbsp;&nbsp;Oxfordshire, UK</p>
+                <p><span class="icon">📧</span> <a href="mailto:hello@qirella.com">hello@qirella.com</a></p>
+                <p><span class="icon">📞</span> +44 20 7946 0958</p>
+                <p><span class="icon">🕊️</span> Mon–Fri · 9am – 5pm GMT</p>
+            </div>
+
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Bluesky</a>
+                <a href="#">Substack</a>
+            </div>
+
+            <div class="quote-block">
+                “We believe in the slow reply—each message is read with the same care we give to our seedlings.”
+            </div>
+
+            <!-- tiny extra: a visual divider -->
+            <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd8cd;">
+                <p style="font-size: 0.85rem; opacity: 0.6; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <span>📮 Letters welcome</span>
+                    <span>🌿 Herbarium archive</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+    APPENDIX (FOOTER)
+    ============================================== -->
+    <footer class="appendix">
+        <div class="colophon">
+            <h3>Qirella <br>Hazelmere <br>Passage</h3>
+            <p>© 2026 · A Botanical Narrative Journal. Cultivating literacy in the language of the earth.</p>
+            <button class="sign-guestbook">📖 Sign the Guestbook</button>
+        </div>
+        <div class="nav-footer">
+            <h4>Navigate</h4>
+            <a href="index.html">Home</a>
+            <a href="#">Archive</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-footer">
+            <h4>Policy</h4>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms & Conditions</a>
+            <a href="cookies.html">Cookie Policy</a>
+            <a href="disclaimer.html">Disclaimer</a>
+        </div>
+        <div class="nav-footer">
+            <h4>Community</h4>
+            <a href="#">Authors</a>
+            <a href="#">Resources</a>
+            <a href="#">FAQ</a>
+            <a href="#">Sitemap</a>
+        </div>
+    </footer>
+
+</body>
+</html>

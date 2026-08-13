@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qirella Hazelmere · Privacy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet" />
+    <style>
+        /* ----------------------------------------------
+           RESET & BASE (same as journal)
+        ---------------------------------------------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #F7F3EB;
+            color: #1A1D1A;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            line-height: 1.7;
+            padding: 0 2rem;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+        a { color: #A85D44; text-decoration: none; transition: color 0.2s; }
+        a:hover { color: #D8B460; }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+        h2 { font-size: 2.8rem; }
+        h3 { font-size: 1.8rem; }
+        .serif-accent { font-family: 'Instrument Serif', serif; font-size: 1.2rem; font-style: italic; color: #8C9A6D; }
+
+        /* ----------------------------------------------
+           FLORA COMPASS (fixed nav)
+        ---------------------------------------------- */
+        .flora-compass {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 1rem 0.5rem 1rem 1.5rem;
+            background: rgba(247, 243, 235, 0.9);
+            backdrop-filter: blur(4px);
+            border-top-right-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.03);
+            z-index: 100;
+            border: 1px solid rgba(47, 59, 48, 0.1);
+            border-left: 0;
+        }
+        .flora-compass a {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: #2F3B30;
+            font-weight: 500;
+            opacity: 0.6;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+        }
+        .flora-compass a:hover { opacity: 1; color: #A85D44; }
+        .flora-compass .compass-marker {
+            width: 8px;
+            height: 8px;
+            background: #D8B460;
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(216, 180, 96, 0.3);
+        }
+
+        /* mobile nav placeholder */
+        .mobile-nav { display: none; }
+
+        /* ----------------------------------------------
+           PRIVACY HERO (PREFACE STYLE)
+        ---------------------------------------------- */
+        .privacy-hero {
+            margin: 4rem 0 3rem 3.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 2px solid #2F3B30;
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+        }
+        .privacy-hero h1 {
+            font-size: 4.2rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+        .privacy-hero h1 .highlight {
+            color: #A85D44;
+            font-style: italic;
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+        }
+        .privacy-hero .lead {
+            font-size: 1.2rem;
+            color: #2F3B30;
+            border-left: 4px solid #D8B460;
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+        .privacy-hero .meta-badge {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .privacy-hero .meta-badge span {
+            background: #2F3B30;
+            color: #F7F3EB;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+        }
+        .privacy-hero .side-note {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        /* ----------------------------------------------
+           PRIVACY CONTENT (article style)
+        ---------------------------------------------- */
+        .privacy-content {
+            margin: 0 0 5rem 3.5rem;
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+        }
+        .privacy-content .main-text {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 16px 0 16px 0;
+            box-shadow: 10px 10px 0 #2F3B30;
+            border: 1px solid #2F3B30;
+        }
+        .privacy-content .main-text h2 {
+            font-size: 2.2rem;
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #e6dfd6;
+            padding-bottom: 0.3rem;
+        }
+        .privacy-content .main-text h2:first-of-type { margin-top: 0; }
+        .privacy-content .main-text p {
+            margin-bottom: 1.5rem;
+        }
+        .privacy-content .main-text ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.5rem 0;
+        }
+        .privacy-content .main-text ul li {
+            padding-left: 1.8rem;
+            position: relative;
+            margin-bottom: 0.6rem;
+        }
+        .privacy-content .main-text ul li::before {
+            content: "🌱";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #8C9A6D;
+        }
+        .privacy-content .main-text .accent-quote {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.4rem;
+            color: #A85D44;
+            border-left: 4px solid #D8B460;
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        /* side card */
+        .privacy-side {
+            background: #F7F3EB;
+            padding: 2rem;
+            border-radius: 20px 0 20px 0;
+            border-left: 4px solid #D8B460;
+            align-self: start;
+        }
+        .privacy-side h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+        .privacy-side .info-block {
+            margin: 1.5rem 0;
+        }
+        .privacy-side .info-block p {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+        .privacy-side .info-block .icon {
+            font-size: 1.4rem;
+            width: 2rem;
+            text-align: center;
+        }
+        .privacy-side .quote-block {
+            margin-top: 2rem;
+            border-top: 1px solid #ddd8cd;
+            padding-top: 2rem;
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.3rem;
+            color: #A85D44;
+        }
+        .privacy-side .policy-badge {
+            background: #2F3B30;
+            color: #F7F3EB;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+            margin-right: 0.5rem;
+        }
+
+        /* ----------------------------------------------
+           APPENDIX (footer)
+        ---------------------------------------------- */
+        .appendix {
+            margin: 0 0 2rem 3.5rem;
+            border-top: 2px solid #2F3B30;
+            padding-top: 3rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .appendix .colophon h3 { font-size: 1.8rem; }
+        .appendix .colophon p { font-size: 0.9rem; opacity: 0.7; max-width: 300px; }
+        .appendix .colophon .sign-guestbook {
+            background: #A85D44;
+            color: #F7F3EB;
+            border: 0;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+        }
+        .appendix .colophon .sign-guestbook:hover { background: #D8B460; color: #1A1D1A; }
+        .appendix .nav-footer a { display: block; padding: 0.2rem 0; font-size: 0.9rem; }
+        .appendix .nav-footer h4 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+
+        /* ----------------------------------------------
+           RESPONSIVE
+        ---------------------------------------------- */
+        @media (max-width: 1024px) {
+            body { padding: 0 1.5rem; }
+            .privacy-hero, .privacy-content, .appendix { margin-left: 0; }
+            .privacy-hero { grid-template-columns: 1fr; }
+            .privacy-content { grid-template-columns: 1fr; }
+            .appendix { grid-template-columns: 1fr 1fr; }
+            .flora-compass { display: none; }
+            .mobile-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: #F7F3EB;
+                border-top: 1px solid #2F3B30;
+                padding: 1rem;
+                justify-content: space-around;
+                z-index: 200;
+            }
+            .mobile-nav a { font-size: 0.8rem; text-transform: uppercase; font-weight: 600; }
+        }
+        @media (max-width: 700px) {
+            body { padding: 0 1rem; }
+            .privacy-hero h1 { font-size: 2.8rem; }
+            .privacy-content .main-text { padding: 1.5rem; }
+            .appendix { grid-template-columns: 1fr; }
+            .privacy-hero .meta-badge { flex-wrap: wrap; gap: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==============================================
+    NAVIGATION: Flora Compass (Desktop)
+    ============================================== -->
+    <nav class="flora-compass" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html" style="opacity:1; color:#A85D44;">Privacy</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="categories.html">Categories</a>
+    </nav>
+
+    <!-- ==============================================
+    MOBILE NAV (bottom)
+    ============================================== -->
+    <div class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="categories.html">Topics</a>
+    </div>
+
+    <!-- ==============================================
+    PRIVACY HERO
+    ============================================== -->
+    <header class="privacy-hero">
+        <div>
+            <h1>Your <span class="highlight">Garden</span> <br>of Privacy</h1>
+            <p class="lead">We treat your data the way we treat our seedlings: with care, respect, and a commitment to transparency.</p>
+            <div class="meta-badge">
+                <span>🌱 Protected</span>
+                <span>📋 GDPR compliant</span>
+                <span>🔒 SSL secured</span>
+            </div>
+        </div>
+        <div>
+            <p class="serif-accent" style="font-size:1.3rem; margin-bottom:0.5rem;">“The trust of our readers is the soil in which we grow.”</p>
+            <p style="font-size:0.95rem; opacity:0.8;">This privacy policy explains how Qirella Hazelmere collects, uses, and safeguards your information when you visit our botanical journal.</p>
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+                <span style="background: #D8B460; padding: 0.4rem 1.2rem; border-radius: 40px; font-weight: 600;">📅 Last updated: 11 Aug 2026</span>
+                <span style="border: 1px solid #2F3B30; padding: 0.4rem 1.2rem; border-radius: 40px;">✉️ privacy@qirella.com</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==============================================
+    PRIVACY CONTENT: MAIN + SIDE
+    ============================================== -->
+    <section class="privacy-content">
+        <!-- MAIN TEXT -->
+        <div class="main-text">
+            <h2>Information we collect</h2>
+            <p>We collect only what is necessary to tend to our garden of readers. This may include:</p>
+            <ul>
+                <li><strong>Contact details</strong> – name, email address, and any message you share via our forms.</li>
+                <li><strong>Usage data</strong> – pages visited, time spent, and referring links, collected via anonymous analytics.</li>
+                <li><strong>Cookies</strong> – small text files that help us remember your preferences (see our <a href="cookies.html">Cookie Policy</a>).</li>
+            </ul>
+            <p>We never collect sensitive data without explicit consent, and we never sell or trade your information.</p>
+
+            <div class="accent-quote">
+                “We believe in the slow reply—each message is read with the same care we give to our seedlings.”
+            </div>
+
+            <h2>How we use your data</h2>
+            <p>Your information helps us cultivate a richer experience:</p>
+            <ul>
+                <li>To respond to your inquiries and correspondence.</li>
+                <li>To send occasional updates about new journal entries (only if you opt in).</li>
+                <li>To improve our content and user experience through aggregated insights.</li>
+            </ul>
+            <p>We will never use your data for automated decision-making or profiling without your explicit consent.</p>
+
+            <h2>Data protection & retention</h2>
+            <p>Your data is stored securely on servers located within the European Economic Area. We retain personal data only as long as necessary to fulfill the purposes outlined, or as required by law. You may request deletion or correction at any time.</p>
+            <ul>
+                <li><strong>Encryption:</strong> All data transmitted is protected by SSL/TLS.</li>
+                <li><strong>Access:</strong> Only essential personnel have access to personal data.</li>
+                <li><strong>Retention:</strong> Contact form submissions are kept for 2 years for reference.</li>
+            </ul>
+
+            <h2>Your rights</h2>
+            <p>As a visitor to the Hazelmere Passage, you have the right to:</p>
+            <ul>
+                <li>Access the personal data we hold about you.</li>
+                <li>Request correction or deletion of your data.</li>
+                <li>Object to processing or request restriction.</li>
+                <li>Withdraw consent at any time (without affecting the lawfulness of processing based on consent before withdrawal).</li>
+            </ul>
+            <p>To exercise any of these rights, please contact us at <a href="mailto:privacy@qirella.com">privacy@qirella.com</a>.</p>
+
+            <h2>Third-party links</h2>
+            <p>Our journal may contain links to external sites. We are not responsible for the privacy practices of other websites. We encourage you to read their privacy policies.</p>
+
+            <p style="margin-top: 2rem; font-size: 0.95rem; border-top: 1px solid #ddd8cd; padding-top: 1.5rem;">This policy is reviewed regularly and updated to reflect changes in our practices or regulations. We will always post the latest version here.</p>
+        </div>
+
+        <!-- SIDE CARD -->
+        <div class="privacy-side">
+            <h3>🌿 <br>Privacy <br>at a glance</h3>
+            <div class="info-block">
+                <p><span class="icon">✅</span> Data minimisation</p>
+                <p><span class="icon">🔐</span> Encrypted transmission</p>
+                <p><span class="icon">📬</span> No unsolicited marketing</p>
+                <p><span class="icon">🗑️</span> Right to be forgotten</p>
+                <p><span class="icon">📋</span> Transparent processing</p>
+            </div>
+            <div>
+                <span class="policy-badge">GDPR</span>
+                <span class="policy-badge">UK DPA</span>
+                <span class="policy-badge">ePrivacy</span>
+            </div>
+            <div class="quote-block">
+                “We keep your data like a pressed flower—safe, preserved, and never exploited.”
+            </div>
+            <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd8cd;">
+                <p style="font-size: 0.85rem; opacity: 0.6; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <span>📮 privacy@qirella.com</span>
+                    <span>📞 +44 20 7946 0958</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+    APPENDIX (FOOTER)
+    ============================================== -->
+    <footer class="appendix">
+        <div class="colophon">
+            <h3>Qirella <br>Hazelmere <br>Passage</h3>
+            <p>© 2026 · A Botanical Narrative Journal. Cultivating literacy in the language of the earth.</p>
+            <button class="sign-guestbook">📖 Sign the Guestbook</button>
+        </div>
+        <div class="nav-footer">
+            <h4>Navigate</h4>
+            <a href="index.html">Home</a>
+            <a href="#">Archive</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-footer">
+            <h4>Policy</h4>
+            <a href="privacy.html" style="color:#A85D44;">Privacy Policy</a>
+            <a href="terms.html">Terms & Conditions</a>
+            <a href="cookies.html">Cookie Policy</a>
+            <a href="disclaimer.html">Disclaimer</a>
+        </div>
+        <div class="nav-footer">
+            <h4>Community</h4>
+            <a href="#">Authors</a>
+            <a href="#">Resources</a>
+            <a href="#">FAQ</a>
+            <a href="#">Sitemap</a>
+        </div>
+    </footer>
+
+</body>
+</html>

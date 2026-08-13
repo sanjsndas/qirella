@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qirella Hazelmere · Cookies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet" />
+    <style>
+        /* ----------------------------------------------
+           RESET & BASE (same as journal)
+        ---------------------------------------------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #F7F3EB;
+            color: #1A1D1A;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            line-height: 1.7;
+            padding: 0 2rem;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+        a { color: #A85D44; text-decoration: none; transition: color 0.2s; }
+        a:hover { color: #D8B460; }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+        h2 { font-size: 2.8rem; }
+        h3 { font-size: 1.8rem; }
+        .serif-accent { font-family: 'Instrument Serif', serif; font-size: 1.2rem; font-style: italic; color: #8C9A6D; }
+
+        /* ----------------------------------------------
+           FLORA COMPASS (fixed nav)
+        ---------------------------------------------- */
+        .flora-compass {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 1rem 0.5rem 1rem 1.5rem;
+            background: rgba(247, 243, 235, 0.9);
+            backdrop-filter: blur(4px);
+            border-top-right-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.03);
+            z-index: 100;
+            border: 1px solid rgba(47, 59, 48, 0.1);
+            border-left: 0;
+        }
+        .flora-compass a {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: #2F3B30;
+            font-weight: 500;
+            opacity: 0.6;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+        }
+        .flora-compass a:hover { opacity: 1; color: #A85D44; }
+        .flora-compass .compass-marker {
+            width: 8px;
+            height: 8px;
+            background: #D8B460;
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(216, 180, 96, 0.3);
+        }
+        .flora-compass a.active { opacity: 1; color: #A85D44; }
+
+        /* mobile nav placeholder */
+        .mobile-nav { display: none; }
+
+        /* ----------------------------------------------
+           COOKIES HERO (PREFACE STYLE)
+        ---------------------------------------------- */
+        .cookies-hero {
+            margin: 4rem 0 3rem 3.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 2px solid #2F3B30;
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+        }
+        .cookies-hero h1 {
+            font-size: 4.2rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+        .cookies-hero h1 .highlight {
+            color: #A85D44;
+            font-style: italic;
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+        }
+        .cookies-hero .lead {
+            font-size: 1.2rem;
+            color: #2F3B30;
+            border-left: 4px solid #D8B460;
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+        .cookies-hero .meta-badge {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .cookies-hero .meta-badge span {
+            background: #2F3B30;
+            color: #F7F3EB;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+        }
+        .cookies-hero .side-note {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        /* ----------------------------------------------
+           COOKIES CONTENT (article style)
+        ---------------------------------------------- */
+        .cookies-content {
+            margin: 0 0 5rem 3.5rem;
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+        }
+        .cookies-content .main-text {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 16px 0 16px 0;
+            box-shadow: 10px 10px 0 #2F3B30;
+            border: 1px solid #2F3B30;
+        }
+        .cookies-content .main-text h2 {
+            font-size: 2.2rem;
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #e6dfd6;
+            padding-bottom: 0.3rem;
+        }
+        .cookies-content .main-text h2:first-of-type { margin-top: 0; }
+        .cookies-content .main-text p {
+            margin-bottom: 1.5rem;
+        }
+        .cookies-content .main-text ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.5rem 0;
+        }
+        .cookies-content .main-text ul li {
+            padding-left: 1.8rem;
+            position: relative;
+            margin-bottom: 0.6rem;
+        }
+        .cookies-content .main-text ul li::before {
+            content: "🍪";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #D8B460;
+        }
+        .cookies-content .main-text .accent-quote {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.4rem;
+            color: #A85D44;
+            border-left: 4px solid #D8B460;
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+        }
+        .cookies-content .main-text .cookie-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+        .cookies-content .main-text .cookie-table th {
+            background: #2F3B30;
+            color: #F7F3EB;
+            padding: 0.6rem 1rem;
+            text-align: left;
+        }
+        .cookies-content .main-text .cookie-table td {
+            border-bottom: 1px solid #ddd8cd;
+            padding: 0.6rem 1rem;
+        }
+        .cookies-content .main-text .cookie-table tr:last-child td { border-bottom: 0; }
+
+        /* side card */
+        .cookies-side {
+            background: #F7F3EB;
+            padding: 2rem;
+            border-radius: 20px 0 20px 0;
+            border-left: 4px solid #D8B460;
+            align-self: start;
+        }
+        .cookies-side h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+        .cookies-side .info-block {
+            margin: 1.5rem 0;
+        }
+        .cookies-side .info-block p {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+        .cookies-side .info-block .icon {
+            font-size: 1.4rem;
+            width: 2rem;
+            text-align: center;
+        }
+        .cookies-side .quote-block {
+            margin-top: 2rem;
+            border-top: 1px solid #ddd8cd;
+            padding-top: 2rem;
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.3rem;
+            color: #A85D44;
+        }
+        .cookies-side .policy-badge {
+            background: #2F3B30;
+            color: #F7F3EB;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+            margin-right: 0.5rem;
+        }
+        .cookies-side .consent-box {
+            background: #fff;
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid #2F3B30;
+            margin-top: 1.5rem;
+        }
+        .cookies-side .consent-box label {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .cookies-side .consent-box input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #A85D44;
+        }
+
+        /* ----------------------------------------------
+           APPENDIX (footer)
+        ---------------------------------------------- */
+        .appendix {
+            margin: 0 0 2rem 3.5rem;
+            border-top: 2px solid #2F3B30;
+            padding-top: 3rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .appendix .colophon h3 { font-size: 1.8rem; }
+        .appendix .colophon p { font-size: 0.9rem; opacity: 0.7; max-width: 300px; }
+        .appendix .colophon .sign-guestbook {
+            background: #A85D44;
+            color: #F7F3EB;
+            border: 0;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+        }
+        .appendix .colophon .sign-guestbook:hover { background: #D8B460; color: #1A1D1A; }
+        .appendix .nav-footer a { display: block; padding: 0.2rem 0; font-size: 0.9rem; }
+        .appendix .nav-footer h4 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+
+        /* ----------------------------------------------
+           RESPONSIVE
+        ---------------------------------------------- */
+        @media (max-width: 1024px) {
+            body { padding: 0 1.5rem; }
+            .cookies-hero, .cookies-content, .appendix { margin-left: 0; }
+            .cookies-hero { grid-template-columns: 1fr; }
+            .cookies-content { grid-template-columns: 1fr; }
+            .appendix { grid-template-columns: 1fr 1fr; }
+            .flora-compass { display: none; }
+            .mobile-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: #F7F3EB;
+                border-top: 1px solid #2F3B30;
+                padding: 1rem;
+                justify-content: space-around;
+                z-index: 200;
+            }
+            .mobile-nav a { font-size: 0.8rem; text-transform: uppercase; font-weight: 600; }
+        }
+        @media (max-width: 700px) {
+            body { padding: 0 1rem; }
+            .cookies-hero h1 { font-size: 2.8rem; }
+            .cookies-content .main-text { padding: 1.5rem; }
+            .appendix { grid-template-columns: 1fr; }
+            .cookies-hero .meta-badge { flex-wrap: wrap; gap: 0.8rem; }
+            .cookies-content .main-text .cookie-table { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==============================================
+    NAVIGATION: Flora Compass (Desktop)
+    ============================================== -->
+    <nav class="flora-compass" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="cookies.html" class="active">Cookies</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="categories.html">Categories</a>
+    </nav>
+
+    <!-- ==============================================
+    MOBILE NAV (bottom)
+    ============================================== -->
+    <div class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="categories.html">Topics</a>
+    </div>
+
+    <!-- ==============================================
+    COOKIES HERO
+    ============================================== -->
+    <header class="cookies-hero">
+        <div>
+            <h1>Your <span class="highlight">Cookie</span> <br>Companion</h1>
+            <p class="lead">We use cookies like we use dried petals — to preserve what matters and enhance your experience.</p>
+            <div class="meta-badge">
+                <span>🍪 Transparent</span>
+                <span>⚖️ Consent first</span>
+                <span>📋 ePrivacy ready</span>
+            </div>
+        </div>
+        <div>
+            <p class="serif-accent" style="font-size:1.3rem; margin-bottom:0.5rem;">“A crumb of data, a world of insight.”</p>
+            <p style="font-size:0.95rem; opacity:0.8;">This policy explains what cookies are, how we use them, and how you can manage your preferences.</p>
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+                <span style="background: #D8B460; padding: 0.4rem 1.2rem; border-radius: 40px; font-weight: 600;">📅 Updated: 11 Aug 2026</span>
+                <span style="border: 1px solid #2F3B30; padding: 0.4rem 1.2rem; border-radius: 40px;">📧 privacy@qirella.com</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==============================================
+    COOKIES CONTENT: MAIN + SIDE
+    ============================================== -->
+    <section class="cookies-content">
+        <!-- MAIN TEXT -->
+        <div class="main-text">
+            <h2>What are cookies?</h2>
+            <p>Cookies are small text files that websites place on your device to store information about your visit. They are not harmful, and they help us make your experience more personal and seamless.</p>
+
+            <div class="accent-quote">
+                “We use cookies sparingly, like a pinch of salt — just enough to bring out the flavour of the garden.”
+            </div>
+
+            <h2>How we use cookies</h2>
+            <p>We categorise cookies by their purpose. Below is a clear breakdown:</p>
+            <table class="cookie-table">
+                <thead>
+                    <tr><th>Type</th><th>Purpose</th><th>Duration</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Essential</td><td>Enable core functionality (e.g., navigation, secure forms)</td><td>Session</td></tr>
+                    <tr><td>Preference</td><td>Remember your settings (e.g., language, dark mode)</td><td>1 year</td></tr>
+                    <tr><td>Analytics</td><td>Understand how visitors interact with our journal (anonymised)</td><td>2 years</td></tr>
+                    <tr><td>Marketing</td><td>We do not use marketing/tracking cookies</td><td>—</td></tr>
+                </tbody>
+            </table>
+            <p>We do not use third-party advertising cookies. Your visit remains private, just like a quiet walk through the Hazelmere Passage.</p>
+
+            <h2>Your consent</h2>
+            <p>When you first visit our site, you will see a cookie banner. By continuing to use the site, you agree to our use of essential and preference cookies. For analytics, we ask for explicit consent. You can change your mind at any time via the <a href="#">cookie settings</a>.</p>
+            <ul>
+                <li><strong>Essential cookies</strong> – always active (no consent required).</li>
+                <li><strong>Analytics cookies</strong> – activated only with your permission.</li>
+                <li><strong>Preference cookies</strong> – set when you customise your experience.</li>
+            </ul>
+
+            <h2>Managing cookies</h2>
+            <p>You can control and delete cookies through your browser settings. Here’s how:</p>
+            <ul>
+                <li><strong>Chrome:</strong> Settings → Privacy and security → Clear browsing data.</li>
+                <li><strong>Firefox:</strong> Options → Privacy & Security → Cookies and Site Data.</li>
+                <li><strong>Safari:</strong> Preferences → Privacy → Manage website data.</li>
+                <li><strong>Edge:</strong> Settings → Privacy, search, and services → Clear browsing data.</li>
+            </ul>
+            <p>Please note that disabling essential cookies may affect the functionality of the site.</p>
+
+            <h2>Updates to this policy</h2>
+            <p>We may update this Cookie Policy to reflect changes in technology or regulations. We will always post the latest version here and indicate the date of the last revision.</p>
+
+            <p style="margin-top: 2rem; font-size: 0.95rem; border-top: 1px solid #ddd8cd; padding-top: 1.5rem;">For any questions about our use of cookies, please contact us at <a href="mailto:privacy@qirella.com">privacy@qirella.com</a>.</p>
+        </div>
+
+        <!-- SIDE CARD -->
+        <div class="cookies-side">
+            <h3>🍪 <br>Cookie <br>preferences</h3>
+            <div class="info-block">
+                <p><span class="icon">🔒</span> Essential (always on)</p>
+                <p><span class="icon">🎨</span> Preference (optional)</p>
+                <p><span class="icon">📊</span> Analytics (opt-in)</p>
+                <p><span class="icon">🚫</span> No marketing cookies</p>
+            </div>
+            <div>
+                <span class="policy-badge">ePrivacy</span>
+                <span class="policy-badge">GDPR</span>
+                <span class="policy-badge">UK DPA</span>
+            </div>
+
+            <div class="consent-box">
+                <p style="font-weight:600; margin-bottom:0.5rem;">Manage your consent</p>
+                <label>
+                    <input type="checkbox" checked disabled /> Essential (required)
+                </label>
+                <label>
+                    <input type="checkbox" checked /> Preferences
+                </label>
+                <label>
+                    <input type="checkbox" /> Analytics
+                </label>
+                <button style="margin-top:1rem; background:#2F3B30; color:#F7F3EB; border:0; padding:0.4rem 1.5rem; border-radius:40px; font-weight:600; cursor:pointer;">Save settings</button>
+            </div>
+
+            <div class="quote-block">
+                “We believe in the sweet spot — enough data to improve, never enough to intrude.”
+            </div>
+            <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd8cd;">
+                <p style="font-size: 0.85rem; opacity: 0.6; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <span>📮 privacy@qirella.com</span>
+                    <span>📞 +44 20 7946 0958</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+    APPENDIX (FOOTER)
+    ============================================== -->
+    <footer class="appendix">
+        <div class="colophon">
+            <h3>Qirella <br>Hazelmere <br>Passage</h3>
+            <p>© 2026 · A Botanical Narrative Journal. Cultivating literacy in the language of the earth.</p>
+            <button class="sign-guestbook">📖 Sign the Guestbook</button>
+        </div>
+        <div class="nav-footer">
+            <h4>Navigate</h4>
+            <a href="index.html">Home</a>
+            <a href="#">Archive</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-footer">
+            <h4>Policy</h4>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms & Conditions</a>
+            <a href="cookies.html" style="color:#A85D44;">Cookie Policy</a>
+            <a href="disclaimer.html">Disclaimer</a>
+        </div>
+        <div class="nav-footer">
+            <h4>Community</h4>
+            <a href="#">Authors</a>
+            <a href="#">Resources</a>
+            <a href="#">FAQ</a>
+            <a href="#">Sitemap</a>
+        </div>
+    </footer>
+
+</body>
+</html>

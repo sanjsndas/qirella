@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms · Qirella Hazelmere Passage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet" />
+    <style>
+        /* ----------------------------------------------
+           RESET & BASE  (same as about page)
+        ---------------------------------------------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #F7F3EB;
+            color: #1A1D1A;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            line-height: 1.7;
+            padding: 0 2rem;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+        a { color: #A85D44; text-decoration: none; transition: color 0.2s; }
+        a:hover { color: #D8B460; }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+        h2 { font-size: 2.8rem; }
+        h3 { font-size: 1.8rem; }
+        .serif-accent { font-family: 'Instrument Serif', serif; font-size: 1.2rem; font-style: italic; color: #8C9A6D; }
+
+        /* ----------------------------------------------
+           NAVIGATION - "Flora Compass"
+        ---------------------------------------------- */
+        .flora-compass {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 1rem 0.5rem 1rem 1.5rem;
+            background: rgba(247, 243, 235, 0.9);
+            backdrop-filter: blur(4px);
+            border-top-right-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.03);
+            z-index: 100;
+            border: 1px solid rgba(47, 59, 48, 0.1);
+            border-left: 0;
+        }
+        .flora-compass a {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: #2F3B30;
+            font-weight: 500;
+            opacity: 0.6;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+        }
+        .flora-compass a:hover { opacity: 1; color: #A85D44; }
+        .flora-compass .compass-marker {
+            width: 8px;
+            height: 8px;
+            background: #D8B460;
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(216, 180, 96, 0.3);
+        }
+
+        .mobile-nav { display: none; }
+
+        /* ----------------------------------------------
+           TERMS HERO
+        ---------------------------------------------- */
+        .terms-hero {
+            margin: 4rem 0 4rem 3.5rem;
+            display: grid;
+            grid-template-columns: 2fr 1.5fr;
+            gap: 3rem;
+            border-bottom: 2px solid #2F3B30;
+            padding-bottom: 4rem;
+        }
+        .terms-hero h1 {
+            font-size: 4.2rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+        .terms-hero h1 .highlight { color: #A85D44; font-style: italic; font-family: 'Instrument Serif', serif; font-weight: 400; }
+        .terms-hero .lead {
+            font-size: 1.2rem;
+            color: #2F3B30;
+            border-left: 4px solid #D8B460;
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+        .terms-hero .meta-badge {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .terms-hero .meta-badge span {
+            background: #2F3B30;
+            color: #F7F3EB;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+        }
+        .terms-image-placeholder {
+            background: #8C9A6D;
+            border-radius: 40px 0 40px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.8rem;
+            color: #F7F3EB;
+            text-align: center;
+            padding: 2rem;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 100,0 100,100 0,100" fill="%23607052"/><circle cx="50" cy="50" r="35" fill="%238C9A6D" opacity="0.4"/><path d="M30,70 L70,30" stroke="%23D8B460" stroke-width="4"/></svg>');
+            background-blend-mode: overlay;
+            background-size: cover;
+            min-height: 250px;
+        }
+
+        /* ----------------------------------------------
+           TERMS CONTENT  (cards + full terms)
+        ---------------------------------------------- */
+        .terms-grid {
+            margin: 0 0 5rem 3.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .terms-grid .card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 16px 0 16px 0;
+            box-shadow: 10px 10px 0 #2F3B30;
+            border: 1px solid #2F3B30;
+            transition: all 0.2s;
+        }
+        .terms-grid .card:hover { box-shadow: 5px 5px 0 #A85D44; }
+        .terms-grid .card h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .terms-grid .card .subhead { font-family: 'Instrument Serif', serif; font-size: 1.2rem; color: #8C9A6D; margin-bottom: 1.2rem; }
+        .terms-grid .card ul { list-style: none; margin-top: 1.2rem; }
+        .terms-grid .card ul li { padding: 0.4rem 0; border-bottom: 1px solid #eee; }
+        .terms-grid .card ul li:last-child { border: 0; }
+
+        /* full terms chronicle */
+        .terms-chronicle {
+            margin: 0 0 5rem 3.5rem;
+            background: #F7F3EB;
+            padding: 3rem 4rem;
+            border-left: 6px solid #D8B460;
+            border-right: 2px solid #e0dcd3;
+            border-top: 2px solid #e0dcd3;
+            border-bottom: 2px solid #e0dcd3;
+            border-radius: 0 60px 0 60px;
+        }
+        .terms-chronicle h2 { font-size: 3rem; margin-bottom: 0.5rem; }
+        .terms-chronicle .subhead { font-size: 1.2rem; color: #A85D44; font-weight: 400; font-family: 'Instrument Serif', serif; }
+        .terms-chronicle .body-text {
+            margin-top: 2rem;
+            columns: 2 300px;
+            column-gap: 3rem;
+        }
+        .terms-chronicle .body-text p { margin-bottom: 1.2rem; }
+        .terms-chronicle .pull-quote {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.8rem;
+            line-height: 1.2;
+            color: #A85D44;
+            border-top: 2px solid #D8B460;
+            border-bottom: 2px solid #D8B460;
+            padding: 1.5rem 0;
+            margin: 2rem 0;
+            text-align: center;
+            column-span: all;
+        }
+
+        /* ----------------------------------------------
+           APPENDIX (Footer)  same as about
+        ---------------------------------------------- */
+        .appendix {
+            margin: 0 0 2rem 3.5rem;
+            border-top: 2px solid #2F3B30;
+            padding-top: 3rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .appendix .colophon h3 { font-size: 1.8rem; }
+        .appendix .colophon p { font-size: 0.9rem; opacity: 0.7; max-width: 300px; }
+        .appendix .colophon .sign-guestbook {
+            background: #A85D44;
+            color: #F7F3EB;
+            border: 0;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+        .appendix .colophon .sign-guestbook:hover { background: #D8B460; color: #1A1D1A; }
+        .appendix .nav-footer a { display: block; padding: 0.2rem 0; font-size: 0.9rem; }
+
+        /* ----------------------------------------------
+           RESPONSIVE
+        ---------------------------------------------- */
+        @media (max-width: 1024px) {
+            body { padding: 0 1.5rem; }
+            .terms-hero, .terms-grid, .terms-chronicle, .appendix { margin-left: 0; }
+            .terms-hero { grid-template-columns: 1fr; }
+            .terms-grid { grid-template-columns: 1fr; }
+            .flora-compass { display: none; }
+            .mobile-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: #F7F3EB;
+                border-top: 1px solid #2F3B30;
+                padding: 1rem;
+                justify-content: space-around;
+                z-index: 200;
+            }
+            .mobile-nav a { font-size: 0.8rem; text-transform: uppercase; font-weight: 600; }
+        }
+        @media (max-width: 700px) {
+            body { padding: 0 1rem; }
+            .terms-hero h1 { font-size: 2.8rem; }
+            .terms-chronicle { padding: 2rem; }
+            .terms-chronicle .body-text { columns: 1; }
+            .appendix { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==============================================
+    NAVIGATION: Flora Compass (Desktop)
+    ============================================== -->
+    <nav class="flora-compass" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html" style="opacity:1; color:#A85D44;">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="categories.html">Categories</a>
+        <div class="compass-marker"></div>
+    </nav>
+
+    <!-- ==============================================
+    TERMS HERO
+    ============================================== -->
+    <header class="terms-hero">
+        <div>
+            <h1>Terms of <span class="highlight">Tending</span></h1>
+            <p class="lead">The ground rules for our shared garden — your rights, responsibilities, and the spirit of the Passage.</p>
+            <div class="meta-badge">
+                <span>Effective: 2026-08-11</span>
+                <span>Version 2.1</span>
+                <span>Garden Law</span>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 1rem; opacity: 0.8;">By using Qirella Hazelmere Passage, you agree to cultivate kindness, respect intellectual property, and tend to the community as you would a perennial bed.</p>
+        </div>
+        <div class="terms-image-placeholder">
+            <div>⚖️<br> The Compact<br><span style="font-size:0.8rem; opacity:0.7;">(Folio of Agreements)</span></div>
+        </div>
+    </header>
+
+    <!-- ==============================================
+    TERMS GRID: key principles
+    ============================================== -->
+    <section class="terms-grid">
+        <div class="card">
+            <h3>🌿 Our Covenant</h3>
+            <div class="subhead">The spirit of the passage</div>
+            <p>We hold this space as a place of inquiry, not instruction. You are free to read, share, and discuss, but always with attribution and respect for the original voice of each specimen.</p>
+            <ul>
+                <li><strong>Attribution</strong> – Quote freely, but credit the author.</li>
+                <li><strong>Non‑commercial</strong> – No harvesting of content for commercial use without explicit permission.</li>
+                <li><strong>Community</strong> – Disagreements are welcome; hostility is not.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>📜 Your Responsibilities</h3>
+            <div class="subhead">As a reader &amp; contributor</div>
+            <p>When you engage with the Passage — whether by commenting, submitting a field note, or sharing an article — you become part of the living archive. Please act accordingly.</p>
+            <ul>
+                <li><strong>Original work</strong> – Do not plagiarise. We celebrate your voice.</li>
+                <li><strong>Accuracy</strong> – Strive for truth, especially when writing about plants and practices.</li>
+                <li><strong>Digital hygiene</strong> – No spam, bots, or invasive tracking.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ==============================================
+    TERMS CHRONICLE: full legal-ish text
+    ============================================== -->
+    <article class="terms-chronicle">
+        <h2>The <span style="font-family: 'Instrument Serif', serif; font-style:italic; font-weight:400; color: #A85D44;">Compact</span> of the Garden</h2>
+        <p class="subhead">A detailed agreement between the Passage and its visitors.</p>
+
+        <div class="body-text">
+            <p><strong>1. Acceptance of Terms.</strong> By accessing or using Qirella Hazelmere Passage (the “Passage”), you agree to be bound by these Terms of Tending. If you do not agree, please do not use the site. We reserve the right to update these terms at any time; your continued use constitutes acceptance.</p>
+            <p><strong>2. Intellectual Property.</strong> All content — including texts, illustrations, photographs, and design — is the property of the Passage or its contributors. You may share excerpts for non‑commercial purposes, provided you give clear attribution and a link back to the original. For any other use, please contact us.</p>
+            <div class="pull-quote">
+                “A garden is not a commodity; it is a commons.”
+            </div>
+            <p><strong>3. User Contributions.</strong> You retain ownership of your original submissions (comments, field notes, etc.), but you grant the Passage a perpetual, non‑exclusive license to publish, archive, and promote them in connection with the site. We will always attribute your work.</p>
+            <p><strong>4. Privacy.</strong> Our <a href="privacy.html">Privacy Policy</a> and <a href="cookies.html">Cookie Policy</a> are integral parts of these terms. We collect only the data necessary to improve your experience and never sell your information.</p>
+            <p><strong>5. Prohibited Conduct.</strong> You agree not to: (a) use the Passage for any unlawful purpose; (b) post content that is defamatory, abusive, or discriminatory; (c) attempt to gain unauthorised access to our systems; (d) harvest data or disrupt the site’s functionality.</p>
+            <p><strong>6. Disclaimer.</strong> The Passage is a journal of ideas, not a professional gardening or medical guide. We do not guarantee the accuracy of any information. Always consult a local expert before making decisions about plants, soil, or health.</p>
+            <p><strong>7. Limitation of Liability.</strong> To the fullest extent permitted by law, the Passage and its contributors are not liable for any damages arising from your use of the site or reliance on its content.</p>
+            <p><strong>8. Governing Law.</strong> These terms are governed by the laws of the Earth — more concretely, by the jurisdiction of the United Kingdom, where the Passage is cultivated.</p>
+            <p><strong>9. Contact.</strong> If you have questions about these terms, please <a href="contact.html">reach out</a>. We’re here to listen and clarify.</p>
+        </div>
+    </article>
+
+    <!-- ==============================================
+    APPENDIX (FOOTER)  same as about page
+    ============================================== -->
+    <footer class="appendix">
+        <div class="colophon">
+            <h3>Qirella <br>Hazelmere <br>Passage</h3>
+            <p>© 2026 · A Botanical Narrative Journal. Cultivating literacy in the language of the earth.</p>
+            <button class="sign-guestbook">📖 Sign the Guestbook</button>
+        </div>
+        <div class="nav-footer">
+            <h4>Navigate</h4>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="archive.html">Archive</a>
+            <a href="categories.html">Categories</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-footer">
+            <h4>Policy</h4>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="cookies.html">Cookie Policy</a>
+            <a href="disclaimer.html">Disclaimer</a>
+        </div>
+        <div class="nav-footer">
+            <h4>Community</h4>
+            <a href="#">Authors</a>
+            <a href="#">Resources</a>
+            <a href="#">FAQ</a>
+            <a href="#">Sitemap</a>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation (visible on small screens) -->
+    <div class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="categories.html">Topics</a>
+    </div>
+
+</body>
+</html>

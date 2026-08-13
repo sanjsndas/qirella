@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qirella Hazelmere · Disclaimer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet" />
+    <style>
+        /* ----------------------------------------------
+           RESET & BASE (same as journal)
+        ---------------------------------------------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #F7F3EB;
+            color: #1A1D1A;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            line-height: 1.7;
+            padding: 0 2rem;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+        a { color: #A85D44; text-decoration: none; transition: color 0.2s; }
+        a:hover { color: #D8B460; }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+        h2 { font-size: 2.8rem; }
+        h3 { font-size: 1.8rem; }
+        .serif-accent { font-family: 'Instrument Serif', serif; font-size: 1.2rem; font-style: italic; color: #8C9A6D; }
+
+        /* ----------------------------------------------
+           FLORA COMPASS (fixed nav)
+        ---------------------------------------------- */
+        .flora-compass {
+            position: fixed;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 1rem 0.5rem 1rem 1.5rem;
+            background: rgba(247, 243, 235, 0.9);
+            backdrop-filter: blur(4px);
+            border-top-right-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.03);
+            z-index: 100;
+            border: 1px solid rgba(47, 59, 48, 0.1);
+            border-left: 0;
+        }
+        .flora-compass a {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: #2F3B30;
+            font-weight: 500;
+            opacity: 0.6;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+        }
+        .flora-compass a:hover { opacity: 1; color: #A85D44; }
+        .flora-compass .compass-marker {
+            width: 8px;
+            height: 8px;
+            background: #D8B460;
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(216, 180, 96, 0.3);
+        }
+        .flora-compass a.active { opacity: 1; color: #A85D44; }
+
+        /* mobile nav placeholder */
+        .mobile-nav { display: none; }
+
+        /* ----------------------------------------------
+           DISCLAIMER HERO (PREFACE STYLE)
+        ---------------------------------------------- */
+        .disclaimer-hero {
+            margin: 4rem 0 3rem 3.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 2px solid #2F3B30;
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+        }
+        .disclaimer-hero h1 {
+            font-size: 4.2rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+        .disclaimer-hero h1 .highlight {
+            color: #A85D44;
+            font-style: italic;
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+        }
+        .disclaimer-hero .lead {
+            font-size: 1.2rem;
+            color: #2F3B30;
+            border-left: 4px solid #D8B460;
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+        .disclaimer-hero .meta-badge {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .disclaimer-hero .meta-badge span {
+            background: #2F3B30;
+            color: #F7F3EB;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+        }
+        .disclaimer-hero .side-note {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        /* ----------------------------------------------
+           DISCLAIMER CONTENT (article style)
+        ---------------------------------------------- */
+        .disclaimer-content {
+            margin: 0 0 5rem 3.5rem;
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+        }
+        .disclaimer-content .main-text {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 16px 0 16px 0;
+            box-shadow: 10px 10px 0 #2F3B30;
+            border: 1px solid #2F3B30;
+        }
+        .disclaimer-content .main-text h2 {
+            font-size: 2.2rem;
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid #e6dfd6;
+            padding-bottom: 0.3rem;
+        }
+        .disclaimer-content .main-text h2:first-of-type { margin-top: 0; }
+        .disclaimer-content .main-text p {
+            margin-bottom: 1.5rem;
+        }
+        .disclaimer-content .main-text ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 1.5rem 0;
+        }
+        .disclaimer-content .main-text ul li {
+            padding-left: 1.8rem;
+            position: relative;
+            margin-bottom: 0.6rem;
+        }
+        .disclaimer-content .main-text ul li::before {
+            content: "⚖️";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #D8B460;
+        }
+        .disclaimer-content .main-text .accent-quote {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.4rem;
+            color: #A85D44;
+            border-left: 4px solid #D8B460;
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+        }
+        .disclaimer-content .main-text .disclaimer-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+        .disclaimer-content .main-text .disclaimer-table th {
+            background: #2F3B30;
+            color: #F7F3EB;
+            padding: 0.6rem 1rem;
+            text-align: left;
+        }
+        .disclaimer-content .main-text .disclaimer-table td {
+            border-bottom: 1px solid #ddd8cd;
+            padding: 0.6rem 1rem;
+        }
+        .disclaimer-content .main-text .disclaimer-table tr:last-child td { border-bottom: 0; }
+
+        /* side card */
+        .disclaimer-side {
+            background: #F7F3EB;
+            padding: 2rem;
+            border-radius: 20px 0 20px 0;
+            border-left: 4px solid #D8B460;
+            align-self: start;
+        }
+        .disclaimer-side h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+        .disclaimer-side .info-block {
+            margin: 1.5rem 0;
+        }
+        .disclaimer-side .info-block p {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+        .disclaimer-side .info-block .icon {
+            font-size: 1.4rem;
+            width: 2rem;
+            text-align: center;
+        }
+        .disclaimer-side .quote-block {
+            margin-top: 2rem;
+            border-top: 1px solid #ddd8cd;
+            padding-top: 2rem;
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.3rem;
+            color: #A85D44;
+        }
+        .disclaimer-side .policy-badge {
+            background: #2F3B30;
+            color: #F7F3EB;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+            margin-right: 0.5rem;
+        }
+        .disclaimer-side .consent-box {
+            background: #fff;
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid #2F3B30;
+            margin-top: 1.5rem;
+        }
+        .disclaimer-side .consent-box label {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .disclaimer-side .consent-box input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #A85D44;
+        }
+
+        /* ----------------------------------------------
+           APPENDIX (footer)
+        ---------------------------------------------- */
+        .appendix {
+            margin: 0 0 2rem 3.5rem;
+            border-top: 2px solid #2F3B30;
+            padding-top: 3rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+        }
+        .appendix .colophon h3 { font-size: 1.8rem; }
+        .appendix .colophon p { font-size: 0.9rem; opacity: 0.7; max-width: 300px; }
+        .appendix .colophon .sign-guestbook {
+            background: #A85D44;
+            color: #F7F3EB;
+            border: 0;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: 0.2s;
+        }
+        .appendix .colophon .sign-guestbook:hover { background: #D8B460; color: #1A1D1A; }
+        .appendix .nav-footer a { display: block; padding: 0.2rem 0; font-size: 0.9rem; }
+        .appendix .nav-footer h4 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+
+        /* ----------------------------------------------
+           RESPONSIVE
+        ---------------------------------------------- */
+        @media (max-width: 1024px) {
+            body { padding: 0 1.5rem; }
+            .disclaimer-hero, .disclaimer-content, .appendix { margin-left: 0; }
+            .disclaimer-hero { grid-template-columns: 1fr; }
+            .disclaimer-content { grid-template-columns: 1fr; }
+            .appendix { grid-template-columns: 1fr 1fr; }
+            .flora-compass { display: none; }
+            .mobile-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: #F7F3EB;
+                border-top: 1px solid #2F3B30;
+                padding: 1rem;
+                justify-content: space-around;
+                z-index: 200;
+            }
+            .mobile-nav a { font-size: 0.8rem; text-transform: uppercase; font-weight: 600; }
+        }
+        @media (max-width: 700px) {
+            body { padding: 0 1rem; }
+            .disclaimer-hero h1 { font-size: 2.8rem; }
+            .disclaimer-content .main-text { padding: 1.5rem; }
+            .appendix { grid-template-columns: 1fr; }
+            .disclaimer-hero .meta-badge { flex-wrap: wrap; gap: 0.8rem; }
+            .disclaimer-content .main-text .disclaimer-table { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==============================================
+    NAVIGATION: Flora Compass (Desktop)
+    ============================================== -->
+    <nav class="flora-compass" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="disclaimer.html" class="active">Disclaimer</a>
+        <a href="categories.html">Categories</a>
+    </nav>
+
+    <!-- ==============================================
+    MOBILE NAV (bottom)
+    ============================================== -->
+    <div class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="categories.html">Topics</a>
+    </div>
+
+    <!-- ==============================================
+    DISCLAIMER HERO
+    ============================================== -->
+    <header class="disclaimer-hero">
+        <div>
+            <h1>Clarity <br><span class="highlight">in the</span> <br>understory</h1>
+            <p class="lead">This disclaimer outlines the terms of use, limitations, and our commitment to transparency.</p>
+            <div class="meta-badge">
+                <span>📜 Clear</span>
+                <span>🛡️ Good faith</span>
+                <span>📆 11 Aug 2026</span>
+            </div>
+        </div>
+        <div>
+            <p class="serif-accent" style="font-size:1.3rem; margin-bottom:0.5rem;">“Truth grows in the open air.”</p>
+            <p style="font-size:0.95rem; opacity:0.8;">Please read this disclaimer carefully before using the Qirella Hazelmere Passage journal.</p>
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+                <span style="background: #D8B460; padding: 0.4rem 1.2rem; border-radius: 40px; font-weight: 600;">📬 legal@qirella.com</span>
+                <span style="border: 1px solid #2F3B30; padding: 0.4rem 1.2rem; border-radius: 40px;">⚖️ Version 2.1</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==============================================
+    DISCLAIMER CONTENT: MAIN + SIDE
+    ============================================== -->
+    <section class="disclaimer-content">
+        <!-- MAIN TEXT -->
+        <div class="main-text">
+            <h2>General information</h2>
+            <p>The content provided on the Qirella Hazelmere Passage journal (the “Site”) is for general informational and educational purposes only. It is not intended to constitute professional advice, whether botanical, legal, financial, or otherwise.</p>
+
+            <div class="accent-quote">
+                “We cultivate ideas, not prescriptions. Always consult a qualified expert for specific guidance.”
+            </div>
+
+            <h2>No professional-client relationship</h2>
+            <p>Your use of the Site does not create a professional-client relationship between you and Qirella Hazelmere Passage or any of its contributors. Any reliance you place on the information provided is strictly at your own risk.</p>
+
+            <h2>Content accuracy & completeness</h2>
+            <p>We strive to ensure that the information on this Site is accurate, complete, and up-to-date. However, we make no warranties or representations of any kind, express or implied, about the accuracy, reliability, suitability, or availability of the information contained on the Site.</p>
+            <ul>
+                <li><strong>Botanical information:</strong> plant uses, identification, and cultivation tips are based on historical and contemporary sources, but may not apply to your specific climate or conditions.</li>
+                <li><strong>Historical narratives:</strong> some stories are creative interpretations and should not be taken as definitive historical fact.</li>
+                <li><strong>External links:</strong> we are not responsible for the content or privacy practices of third-party sites.</li>
+            </ul>
+
+            <h2>Limitation of liability</h2>
+            <p>In no event shall Qirella Hazelmere Passage, its authors, or affiliates be liable for any direct, indirect, incidental, consequential, or punitive damages arising out of your access to or use of the Site.</p>
+            <table class="disclaimer-table">
+                <thead>
+                    <tr><th>Type of claim</th><th>Limitation</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Content errors</td><td>Corrected as soon as reasonably possible</td></tr>
+                    <tr><td>Technical issues</td><td>No liability for temporary unavailability</td></tr>
+                    <tr><td>Third-party content</td><td>We assume no responsibility</td></tr>
+                    <tr><td>User interpretation</td><td>Responsibility rests with the user</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Affiliate & external links</h2>
+            <p>Some links on this Site may be affiliate links. We may earn a small commission at no extra cost to you. We only recommend products we genuinely believe in. All opinions are our own.</p>
+
+            <h2>Changes to this disclaimer</h2>
+            <p>We reserve the right to update this disclaimer at any time. Any changes will be posted on this page with an updated revision date. We encourage you to review this page periodically.</p>
+
+            <p style="margin-top: 2rem; font-size: 0.95rem; border-top: 1px solid #ddd8cd; padding-top: 1.5rem;">If you have any questions about this disclaimer, please contact us at <a href="mailto:legal@qirella.com">legal@qirella.com</a>.</p>
+        </div>
+
+        <!-- SIDE CARD -->
+        <div class="disclaimer-side">
+            <h3>⚖️ <br>At a glance</h3>
+            <div class="info-block">
+                <p><span class="icon">📖</span> Informational only</p>
+                <p><span class="icon">🔗</span> Not professional advice</p>
+                <p><span class="icon">🛡️</span> No liability</p>
+                <p><span class="icon">🌱</span> Educational purpose</p>
+            </div>
+            <div>
+                <span class="policy-badge">Good faith</span>
+                <span class="policy-badge">Transparent</span>
+                <span class="policy-badge">Open source</span>
+            </div>
+
+            <div class="consent-box">
+                <p style="font-weight:600; margin-bottom:0.5rem;">Your acceptance</p>
+                <label>
+                    <input type="checkbox" checked /> I have read and understood the disclaimer.
+                </label>
+                <label>
+                    <input type="checkbox" /> I agree to use the site at my own risk.
+                </label>
+                <button style="margin-top:1rem; background:#2F3B30; color:#F7F3EB; border:0; padding:0.4rem 1.5rem; border-radius:40px; font-weight:600; cursor:pointer;">Confirm</button>
+            </div>
+
+            <div class="quote-block">
+                “We believe in the power of informed curiosity — but we never pretend to have all the answers.”
+            </div>
+            <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd8cd;">
+                <p style="font-size: 0.85rem; opacity: 0.6; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <span>📮 legal@qirella.com</span>
+                    <span>📞 +44 20 7946 0958</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+    APPENDIX (FOOTER)
+    ============================================== -->
+    <footer class="appendix">
+        <div class="colophon">
+            <h3>Qirella <br>Hazelmere <br>Passage</h3>
+            <p>© 2026 · A Botanical Narrative Journal. Cultivating literacy in the language of the earth.</p>
+            <button class="sign-guestbook">📖 Sign the Guestbook</button>
+        </div>
+        <div class="nav-footer">
+            <h4>Navigate</h4>
+            <a href="index.html">Home</a>
+            <a href="#">Archive</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-footer">
+            <h4>Policy</h4>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms & Conditions</a>
+            <a href="cookies.html">Cookie Policy</a>
+            <a href="disclaimer.html" style="color:#A85D44;">Disclaimer</a>
+        </div>
+        <div class="nav-footer">
+            <h4>Community</h4>
+            <a href="#">Authors</a>
+            <a href="#">Resources</a>
+            <a href="#">FAQ</a>
+            <a href="#">Sitemap</a>
+        </div>
+    </footer>
+
+</body>
+</html>
